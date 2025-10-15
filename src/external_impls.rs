@@ -194,3 +194,15 @@ mod actix_impl {
         }
     }
 }
+
+#[cfg(feature = "bytes")]
+mod bytes_impl {
+    use crate::{Context, DeepSizeOf};
+    use bytes::Bytes;
+
+    impl DeepSizeOf for Bytes {
+        fn deep_size_of_children(&self, _context: &mut Context) -> usize {
+            self.len()
+        }
+    }
+}
