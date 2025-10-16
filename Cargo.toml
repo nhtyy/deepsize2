@@ -24,6 +24,7 @@ hashbrown = { version = "0.14", optional = true }
 chrono = { version = "0.4", optional = true }
 tokio = { version = "1", optional = true, default-features = false }
 actix = { version = "0.13.0", optional = true, default-features = false }
+bytes = { version = "1", optional = true }
 
 [dev-dependencies]
 deepsize_derive2 = { path = "deepsize_derive", version = "0.1" }
@@ -40,3 +41,4 @@ slab = ["dep:slab"]
 slotmap = ["dep:slotmap"]
 tokio_net = ["dep:tokio", "tokio/net"]
 actix = ["dep:actix"]
+bytes = ["dep:bytes"]

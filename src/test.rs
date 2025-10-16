@@ -184,3 +184,33 @@ mod test_derive {
         assert_eq!(variant_five.deep_size_of(), size_of::<ExampleEnum>());
     }
 }
+
+#[cfg(feature = "bytes")]
+mod test_bytes {
+    use super::*;
+    use bytes::Bytes;
+
+    #[test]
+    fn test_bytes() {
+        let data = b"Hello, World!";
+        let bytes = Bytes::from_static(data);
+
+        // Stack size of Bytes struct + heap allocation
+        assert_eq!(bytes.deep_size_of(), size_of::<Bytes>() + data.len());
+    }
+
+    #[test]
+    fn test_bytes_empty() {
+        let bytes = Bytes::new();
+        assert_eq!(bytes.deep_size_of(), size_of::<Bytes>());
+    }
+
+    #[test]
+    fn test_bytes_from_vec() {
+        let vec = vec![1u8, 2, 3, 4, 5];
+        let len = vec.len();
+        let bytes = Bytes::from(vec);
+
+        assert_eq!(bytes.deep_size_of(), size_of::<Bytes>() + len);
+    }
+}

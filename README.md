@@ -37,6 +37,7 @@ references, and are not counted.
 * `chrono`: (version 0.4)
 * `tokio`: (version 1)
 * `actix`: (version 0.13)
+* `bytes`: (version 1)
 
 ## Example Code
 
